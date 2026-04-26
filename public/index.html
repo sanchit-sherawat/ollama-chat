@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ollama ChatGPT Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar__top">
+          <div>
+            <p class="eyebrow">Ollama-powered</p>
+            <h1>Chat Studio</h1>
+          </div>
+          <button id="newChatButton" class="button button--primary">New chat</button>
+        </div>
+
+        <div class="sidebar__section">
+          <label class="field-label" for="modelSelect">Model</label>
+          <select id="modelSelect" class="select"></select>
+        </div>
+
+        <div class="sidebar__section sidebar__section--grow">
+          <div class="sidebar__section-header">
+            <span>Conversations</span>
+            <span id="conversationCount" class="pill">0</span>
+          </div>
+          <div id="conversationList" class="conversation-list"></div>
+        </div>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Your AI workspace</p>
+            <h2 id="chatTitle">New conversation</h2>
+          </div>
+          <div class="status-row">
+            <span id="statusBadge" class="status-badge">Ready</span>
+          </div>
+        </header>
+
+        <section id="messageStream" class="message-stream">
+          <div class="empty-state">
+            <div class="empty-state__card">
+              <p class="eyebrow">Start here</p>
+              <h3>Ask anything</h3>
+              <p>
+                This interface uses your local `ollama-chat` API so you can chat like ChatGPT
+                with your Ollama models.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="composer-panel">
+          <div class="prompt-grid">
+            <button class="prompt-chip" data-prompt="Summarize this topic like I am new to it.">
+              Summarize a topic
+            </button>
+            <button class="prompt-chip" data-prompt="Help me debug a JavaScript bug step by step.">
+              Debug code
+            </button>
+            <button class="prompt-chip" data-prompt="Write a professional email reply for me.">
+              Draft an email
+            </button>
+          </div>
+
+          <form id="chatForm" class="composer">
+            <label class="sr-only" for="systemPrompt">System prompt</label>
+            <textarea
+              id="systemPrompt"
+              class="system-prompt"
+              rows="2"
+              placeholder="Optional system prompt to guide the assistant..."
+            ></textarea>
+
+            <label class="sr-only" for="chatInput">Message</label>
+            <textarea
+              id="chatInput"
+              class="chat-input"
+              rows="4"
+              placeholder="Message your assistant..."
+              required
+            ></textarea>
+
+            <div class="composer__footer">
+              <p class="composer__hint">Enter to send, Shift+Enter for a new line.</p>
+              <button id="sendButton" type="submit" class="button button--primary">
+                Send message
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message__meta">
+          <span class="message__role"></span>
+        </div>
+        <div class="message__body"></div>
+      </article>
+    </template>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
